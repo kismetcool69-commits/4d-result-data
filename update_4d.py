@@ -5,27 +5,29 @@ from datetime import datetime, timezone, timedelta
 
 COMPANIES = [
     {"id": "magnum", "region": "西馬", "companyName": "Magnum 4D 萬能", "headerColor": "#D89B00", "keywords": ["magnum 4d", "magnum", "万能"]},
-    {"id": "toto", "region": "西馬", "companyName": "Sports Toto 多多", "headerColor": "#C62828", "keywords": ["sportstoto 4d", "sports toto", "toto", "多多"]},
-    {"id": "dmc", "region": "西馬", "companyName": "Da Ma Cai 大馬彩 1+3D", "headerColor": "#1565C0", "keywords": ["da ma cai 1+3d", "damacai", "da ma cai", "大马彩", "大馬彩"]},
-    {"id": "sabah", "region": "東馬", "companyName": "Sabah 88 沙巴萬字", "headerColor": "#AD1457", "keywords": ["sabah 88", "sabah 4d", "sabah", "沙巴"]},
-    {"id": "stc", "region": "東馬", "companyName": "Sandakan STC 山打根", "headerColor": "#2E7D32", "keywords": ["sandakan 4d", "sandakan", "stc", "山打根"]},
-    {"id": "cashsweep", "region": "東馬", "companyName": "Special CashSweep 大萬", "headerColor": "#00838F", "keywords": ["special cashsweep", "cashsweep", "大万", "砂勞越"]},
-    {"id": "sgpools", "region": "新加坡", "companyName": "Singapore Pools 新加坡 4D", "headerColor": "#0D47A1", "keywords": ["singapore 4d", "singapore pools", "新加坡"]},
-    {"id": "brunei", "region": "汶萊", "companyName": "Brunei 4D 汶萊開彩", "headerColor": "#455A64", "keywords": ["brunei", "汶莱", "汶萊"]},
+    {"id": "toto", "region": "西馬", "companyName": "Sports Toto 多多", "headerColor": "#C62828", "keywords": ["sports toto", "sportstoto", "toto 4d", "多多"]},
+    {"id": "dmc", "region": "西馬", "companyName": "Da Ma Cai 大馬彩 1+3D", "headerColor": "#1565C0", "keywords": ["da ma cai", "damacai", "1+3d", "大马彩", "大馬彩"]},
+    {"id": "sabah", "region": "東馬", "companyName": "Sabah 88 沙巴萬字", "headerColor": "#AD1457", "keywords": ["sabah 88", "sabah 4d", "diriwan", "沙巴"]},
+    {"id": "stc", "region": "東馬", "companyName": "Sandakan STC 山打根", "headerColor": "#2E7D32", "keywords": ["sandakan 4d", "sandakan", "stc 4d", "山打根"]},
+    {"id": "cashsweep", "region": "東馬", "companyName": "Special CashSweep 大萬", "headerColor": "#00838F", "keywords": ["cashsweep", "cash sweep", "sarawak", "大万", "砂勞越"]},
+    {"id": "sgpools", "region": "新加坡", "companyName": "Singapore Pools 新加坡 4D", "headerColor": "#0D47A1", "keywords": ["singapore 4d", "singapore pools", "sgpools", "新加坡"]},
+    {"id": "brunei", "region": "汶萊", "companyName": "Brunei 4D 汶萊開彩", "headerColor": "#455A64", "keywords": ["brunei 4d", "brunei", "汶莱", "汶萊"]},
 ]
 
 URLS = [
     "https://www.check4d.org/",
-    "https://live4d.org/",
     "https://www.check4d.org/sabah-sarawak-4d-results/",
     "https://www.check4d.org/singapore-4d-results/",
+    "https://www.check4d.org/cambodia-4d-results/",
+    "https://live4d.org/",
+    "https://4dresult88.com/",
 ]
 
 def fetch_html(url: str) -> str:
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
             "Accept-Language": "en-US,en;q=0.9",
         },
@@ -39,54 +41,81 @@ def strip_tags(html: str) -> str:
     text = re.sub(r"<[^>]+>", "\n", text)
     return text
 
-def parse_companies(text: str, existing_map: dict):
-    lines = [line.strip() for line in text.splitlines() if line.strip()]
+def extract_company_block(lines: list, start_idx: int, cfg: dict) -> dict | None:
+    window = lines[start_idx : min(start_idx + 65, len(lines))]
+    window_text = " ".join(window)
     four_digit_re = re.compile(r"\b\d{4}\b")
     date_re = re.compile(r"\d{2}[-/]\d{2}[-/]\d{4}|\d{4}[-/]\d{2}[-/]\d{2}")
     draw_re = re.compile(r"\b\d{3,4}/\d{2}\b")
 
+    first_num = ""
+    second_num = ""
+    third_num = ""
+    numbers = []
+
+    for i, line in enumerate(window):
+        lower_line = line.lower()
+        cleaned = draw_re.sub("", date_re.sub("", line))
+        found = four_digit_re.findall(cleaned)
+
+        # 若該行明確標示 1st / 2nd / 3rd 標籤，優先精準對應
+        if ("1st" in lower_line or "首獎" in line or "首奖" in line) and i + 1 < len(window):
+            next_nums = four_digit_re.findall(window[i + 1])
+            if next_nums and not first_num:
+                first_num = next_nums[0]
+        elif ("2nd" in lower_line or "二獎" in line or "二奖" in line) and i + 1 < len(window):
+            next_nums = four_digit_re.findall(window[i + 1])
+            if next_nums and not second_num:
+                second_num = next_nums[0]
+        elif ("3rd" in lower_line or "三獎" in line or "三奖" in line) and i + 1 < len(window):
+            next_nums = four_digit_re.findall(window[i + 1])
+            if next_nums and not third_num:
+                third_num = next_nums[0]
+
+        for m in found:
+            if len(numbers) < 23:
+                numbers.append(m)
+
+    if len(numbers) < 23:
+        return None
+
+    p1 = first_num if first_num else numbers[0]
+    p2 = second_num if second_num else numbers[1]
+    p3 = third_num if third_num else numbers[2]
+
+    # 大馬彩 1+3D 在部分表格中二、三獎標籤順序易與數字列錯位，若未抓到標籤則依標準順序修正
+    if cfg["id"] == "dmc" and not second_num and not third_num:
+        p2, p3 = numbers[2], numbers[1]
+
+    date_match = date_re.search(window_text)
+    draw_match = draw_re.search(window_text)
+
+    return {
+        "id": cfg["id"],
+        "region": cfg["region"],
+        "companyName": cfg["companyName"],
+        "headerColor": cfg["headerColor"],
+        "drawDate": date_match.group(0) if date_match else "最新開彩",
+        "drawNo": draw_match.group(0) if draw_match else "-",
+        "first": p1,
+        "second": p2,
+        "third": p3,
+        "special": numbers[3:13],
+        "consolation": numbers[13:23],
+    }
+
+def parse_companies(text: str, existing_map: dict):
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
     for cfg in COMPANIES:
         cid = cfg["id"]
         if cid in existing_map:
             continue
-        start_idx = next(
-            (
-                i
-                for i, line in enumerate(lines)
-                if len(line) < 60 and any(kw in line.lower() for kw in cfg["keywords"])
-            ),
-            -1,
-        )
-        if start_idx == -1:
-            continue
-
-        window = lines[start_idx : min(start_idx + 50, len(lines))]
-        window_text = " ".join(window)
-        numbers = []
-        for line in window:
-            cleaned = draw_re.sub("", date_re.sub("", line))
-            for m in four_digit_re.findall(cleaned):
-                if len(numbers) < 23:
-                    numbers.append(m)
-            if len(numbers) == 23:
-                break
-
-        if len(numbers) == 23:
-            date_match = date_re.search(window_text)
-            draw_match = draw_re.search(window_text)
-            existing_map[cid] = {
-                "id": cid,
-                "region": cfg["region"],
-                "companyName": cfg["companyName"],
-                "headerColor": cfg["headerColor"],
-                "drawDate": date_match.group(0) if date_match else "最新開彩",
-                "drawNo": draw_match.group(0) if draw_match else "-",
-                "first": numbers[0],
-                "second": numbers[1],
-                "third": numbers[2],
-                "special": numbers[3:13],
-                "consolation": numbers[13:23],
-            }
+        for i, line in enumerate(lines):
+            if len(line) < 65 and any(kw in line.lower() for kw in cfg["keywords"]):
+                parsed = extract_company_block(lines, i, cfg)
+                if parsed:
+                    existing_map[cid] = parsed
+                    break
 
 def main():
     with open("results.json", "r", encoding="utf-8") as f:
@@ -102,7 +131,7 @@ def main():
             html = fetch_html(url)
             plain_text = strip_tags(html)
             parse_companies(plain_text, fetched_map)
-            print(f"Fetched from {url}, total matched: {len(fetched_map)}")
+            print(f"Checked {url} -> total matched: {len(fetched_map)}/{len(COMPANIES)}")
         except Exception as e:
             print(f"Fetch warning for {url}: {e}")
 
