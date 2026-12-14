@@ -9,8 +9,14 @@ COMPANIES = [
     {"id": "dmc", "region": "西馬", "companyName": "Da Ma Cai 大馬彩 1+3D", "headerColor": "#1565C0", "keywords": ["da ma cai", "damacai", "1+3d", "大马彩", "大馬彩"]},
     {"id": "sabah", "region": "東馬", "companyName": "Sabah 88 沙巴萬字", "headerColor": "#AD1457", "keywords": ["sabah 88", "sabah 4d", "diriwan", "沙巴"]},
     {"id": "stc", "region": "東馬", "companyName": "Sandakan STC 山打根", "headerColor": "#2E7D32", "keywords": ["sandakan 4d", "sandakan", "stc 4d", "山打根"]},
-    {"id": "cashsweep", "region": "東馬", "companyName": "Special CashSweep 大萬", "headerColor": "#00838F", "keywords": ["cashsweep", "cash sweep", "sarawak", "大万", "砂勞越"]},
+    {"id": "cashsweep", "region": "東馬", "companyName": "Sarawak CashSweep 砂拉越大萬", "headerColor": "#00838F", "keywords": ["special cashsweep", "sarawak cashsweep", "cashsweep", "cash sweep", "砂劳越大万", "砂拉越大萬"]},
     {"id": "sgpools", "region": "新加坡", "companyName": "Singapore Pools 新加坡 4D", "headerColor": "#0D47A1", "keywords": ["singapore 4d", "singapore pools", "sgpools", "新加坡"]},
+]
+
+ALL_STOP_KEYWORDS = [
+    "magnum", "sports toto", "sportstoto", "da ma cai", "damacai",
+    "sabah 88", "sabah 4d", "sandakan", "cashsweep", "cash sweep",
+    "singapore 4d", "singapore pools", "grand dragon", "perdana", "lucky hari"
 ]
 
 URLS = [
@@ -18,7 +24,7 @@ URLS = [
     "https://www.check4d.org/sabah-sarawak-4d-results/",
     "https://www.check4d.org/singapore-4d-results/",
     "https://live4d.org/",
-    "https://4dresult88.com/",
+    "https://4d2ulive.com/sabah-sarawak-4d-results/",
 ]
 
 def fetch_html(url: str) -> str:
@@ -40,7 +46,20 @@ def strip_tags(html: str) -> str:
     return text
 
 def extract_company_block(lines: list, start_idx: int, cfg: dict) -> dict | None:
-    window = lines[start_idx : min(start_idx + 65, len(lines))]
+    window = []
+    for offset in range(0, min(65, len(lines) - start_idx)):
+        line = lines[start_idx + offset]
+        lower_line = line.lower()
+        # 遇到下一家公司的標題列就立刻停止，防止跨區誤抓別家號碼
+        if offset > 2 and len(line) < 55:
+            is_other_company = any(
+                skw in lower_line and skw not in cfg["keywords"]
+                for skw in ALL_STOP_KEYWORDS
+            )
+            if is_other_company:
+                break
+        window.append(line)
+
     window_text = " ".join(window)
     four_digit_re = re.compile(r"\b\d{4}\b")
     date_re = re.compile(r"\d{2}[-/]\d{2}[-/]\d{4}|\d{4}[-/]\d{2}[-/]\d{2}")
@@ -102,16 +121,24 @@ def extract_company_block(lines: list, start_idx: int, cfg: dict) -> dict | None
 
 def parse_companies(text: str, existing_map: dict):
     lines = [line.strip() for line in text.splitlines() if line.strip()]
+    used_signatures = {
+        (v["first"], v["second"], v["third"]) for v in existing_map.values()
+    }
+
     for cfg in COMPANIES:
         cid = cfg["id"]
         if cid in existing_map:
             continue
         for i, line in enumerate(lines):
-            if len(line) < 65 and any(kw in line.lower() for kw in cfg["keywords"]):
+            if len(line) < 60 and any(kw in line.lower() for kw in cfg["keywords"]):
                 parsed = extract_company_block(lines, i, cfg)
                 if parsed:
-                    existing_map[cid] = parsed
-                    break
+                    sig = (parsed["first"], parsed["second"], parsed["third"])
+                    # 嚴格防呆：絕不允許兩家公司出現完全相同的首二三獎組合
+                    if sig not in used_signatures:
+                        existing_map[cid] = parsed
+                        used_signatures.add(sig)
+                        break
 
 def main():
     with open("results.json", "r", encoding="utf-8") as f:
@@ -135,9 +162,19 @@ def main():
     for cfg in COMPANIES:
         cid = cfg["id"]
         if cid in fetched_map:
-            merged_results.append(fetched_map[cid])
+            item = fetched_map[cid]
+            item["companyName"] = cfg["companyName"]
+            merged_results.append(item)
         elif cid in previous_by_id:
-            merged_results.append(previous_by_id[cid])
+            old_item = previous_by_id[cid]
+            # 若舊資料曾誤存到別家重複的首二三獎，直接剔除不顯示錯誤資料
+            is_duplicate = any(
+                old_item["first"] == m["first"] and old_item["second"] == m["second"]
+                for m in merged_results
+            )
+            if not is_duplicate:
+                old_item["companyName"] = cfg["companyName"]
+                merged_results.append(old_item)
 
     myt = timezone(timedelta(hours=8))
     now_str = datetime.now(myt).strftime("%Y-%m-%d %H:%M")
@@ -149,7 +186,4 @@ def main():
     }
 
     with open("results.json", "w", encoding="utf-8") as f:
-        json.dump(output, f, ensure_ascii=False, indent=2)
-
-if __name__ == "__main__":
-    main()
+        json
