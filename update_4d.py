@@ -11,14 +11,12 @@ COMPANIES = [
     {"id": "stc", "region": "東馬", "companyName": "Sandakan STC 山打根", "headerColor": "#2E7D32", "keywords": ["sandakan 4d", "sandakan", "stc 4d", "山打根"]},
     {"id": "cashsweep", "region": "東馬", "companyName": "Special CashSweep 大萬", "headerColor": "#00838F", "keywords": ["cashsweep", "cash sweep", "sarawak", "大万", "砂勞越"]},
     {"id": "sgpools", "region": "新加坡", "companyName": "Singapore Pools 新加坡 4D", "headerColor": "#0D47A1", "keywords": ["singapore 4d", "singapore pools", "sgpools", "新加坡"]},
-    {"id": "brunei", "region": "汶萊", "companyName": "Brunei 4D 汶萊開彩", "headerColor": "#455A64", "keywords": ["brunei 4d", "brunei", "汶莱", "汶萊"]},
 ]
 
 URLS = [
     "https://www.check4d.org/",
     "https://www.check4d.org/sabah-sarawak-4d-results/",
     "https://www.check4d.org/singapore-4d-results/",
-    "https://www.check4d.org/cambodia-4d-results/",
     "https://live4d.org/",
     "https://4dresult88.com/",
 ]
@@ -58,7 +56,6 @@ def extract_company_block(lines: list, start_idx: int, cfg: dict) -> dict | None
         cleaned = draw_re.sub("", date_re.sub("", line))
         found = four_digit_re.findall(cleaned)
 
-        # 若該行明確標示 1st / 2nd / 3rd 標籤，優先精準對應
         if ("1st" in lower_line or "首獎" in line or "首奖" in line) and i + 1 < len(window):
             next_nums = four_digit_re.findall(window[i + 1])
             if next_nums and not first_num:
@@ -83,7 +80,6 @@ def extract_company_block(lines: list, start_idx: int, cfg: dict) -> dict | None
     p2 = second_num if second_num else numbers[1]
     p3 = third_num if third_num else numbers[2]
 
-    # 大馬彩 1+3D 在部分表格中二、三獎標籤順序易與數字列錯位，若未抓到標籤則依標準順序修正
     if cfg["id"] == "dmc" and not second_num and not third_num:
         p2, p3 = numbers[2], numbers[1]
 
