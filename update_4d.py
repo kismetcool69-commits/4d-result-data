@@ -186,4 +186,7 @@ def main():
     }
 
     with open("results.json", "w", encoding="utf-8") as f:
-        json
+        json.dump(output, f, ensure_ascii=False, indent=2)
+
+if __name__ == "__main__":
+    main()
