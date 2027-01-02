@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-03 00:51",
+  "updated_at": "2027-01-03 01:12",
   "disclaimer": "開彩成績僅供參考，一切以各博彩機構官方公告為準。",
   "results": [
     {
@@ -281,6 +281,1504 @@
         "https://www.singaporepools.com.sg/en/4d/pages/results.aspx?sppl=RHJhd051bWJlcj0yNA%3D%3D"
       ],
       "source_count": 2
+    }
+  ],
+  "additional_results": [
+    {
+      "product_id": "toto_zodiac",
+      "draw_date": "2027-01-02",
+      "draw_no": "6234/27",
+      "source": "https://4dtotal.com/results/past",
+      "rows": [
+        {
+          "label": "first",
+          "numbers": [
+            "4113"
+          ]
+        },
+        {
+          "label": "second",
+          "numbers": [
+            "8222"
+          ]
+        },
+        {
+          "label": "third",
+          "numbers": [
+            "0557"
+          ]
+        },
+        {
+          "label": "zodiac",
+          "numbers": [
+            "Rat"
+          ]
+        }
+      ],
+      "partial": true
+    },
+    {
+      "product_id": "toto_jackpot",
+      "draw_date": "2027-01-02",
+      "draw_no": "6234/27",
+      "source": "https://www.check4d.org/",
+      "rows": [
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "4113",
+            "8222"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "4113",
+            "0557"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "8222",
+            "4113"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "8222",
+            "0557"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "0557",
+            "4113"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "0557",
+            "8222"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "amount": "RM 10,038,168.96"
+        },
+        {
+          "label": "jackpot2",
+          "amount": "RM 493,375.05"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "product_id": "toto_fireball",
+      "draw_date": "2027-01-02",
+      "draw_no": "6234/27",
+      "source": "https://jomforum.com/4d-result/",
+      "rows": [
+        {
+          "label": "fireball",
+          "numbers": [
+            "4"
+          ]
+        }
+      ],
+      "partial": true
+    },
+    {
+      "product_id": "toto_6d",
+      "draw_date": "2027-01-02",
+      "draw_no": "6234/27",
+      "source": "https://www.check4d.org/",
+      "rows": [
+        {
+          "label": "first",
+          "numbers": [
+            "164955"
+          ]
+        },
+        {
+          "label": "second",
+          "numbers": [
+            "16495_",
+            "_64955"
+          ]
+        },
+        {
+          "label": "third",
+          "numbers": [
+            "1649__",
+            "__4955"
+          ]
+        },
+        {
+          "label": "fourth",
+          "numbers": [
+            "164___",
+            "___955"
+          ]
+        },
+        {
+          "label": "fifth",
+          "numbers": [
+            "16____",
+            "____55"
+          ]
+        }
+      ],
+      "partial": false
+    },
+    {
+      "product_id": "toto_658",
+      "draw_date": "2027-01-02",
+      "draw_no": "6234/27",
+      "source": "https://www.check4d.org/",
+      "rows": [
+        {
+          "label": "winning",
+          "numbers": [
+            "11",
+            "15",
+            "22",
+            "46",
+            "52",
+            "58"
+          ]
+        },
+        {
+          "label": "jackpot",
+          "amount": "RM 19,298,709.68"
+        }
+      ],
+      "partial": false
+    },
+    {
+      "product_id": "toto_655",
+      "draw_date": "2027-01-02",
+      "draw_no": "6234/27",
+      "source": "https://www.check4d.org/",
+      "rows": [
+        {
+          "label": "winning",
+          "numbers": [
+            "07",
+            "18",
+            "31",
+            "34",
+            "52",
+            "54"
+          ]
+        },
+        {
+          "label": "jackpot",
+          "amount": "RM 5,307,752.26"
+        }
+      ],
+      "partial": false
+    },
+    {
+      "product_id": "toto_650",
+      "draw_date": "2027-01-02",
+      "draw_no": "6234/27",
+      "source": "https://www.check4d.org/",
+      "rows": [
+        {
+          "label": "winning",
+          "numbers": [
+            "01",
+            "16",
+            "29",
+            "34",
+            "40",
+            "44"
+          ],
+          "bonus": [
+            "13"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "amount": "RM 1,798,073.06"
+        },
+        {
+          "label": "jackpot2",
+          "amount": "RM 142,180.80"
+        }
+      ],
+      "partial": false
+    },
+    {
+      "product_id": "toto_5d",
+      "draw_date": "2027-01-02",
+      "draw_no": "6234/27",
+      "source": "https://www.check4d.org/",
+      "rows": [
+        {
+          "label": "first",
+          "numbers": [
+            "47213"
+          ]
+        },
+        {
+          "label": "second",
+          "numbers": [
+            "02783"
+          ]
+        },
+        {
+          "label": "third",
+          "numbers": [
+            "99068"
+          ]
+        },
+        {
+          "label": "fourth",
+          "numbers": [
+            "7213"
+          ]
+        },
+        {
+          "label": "fifth",
+          "numbers": [
+            "213"
+          ]
+        },
+        {
+          "label": "sixth",
+          "numbers": [
+            "13"
+          ]
+        }
+      ],
+      "partial": false
+    },
+    {
+      "product_id": "stc_jackpot",
+      "draw_date": "2027-01-02",
+      "draw_no": "001/27",
+      "source": "https://stc4d.com/",
+      "rows": [
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "9232",
+            "0646"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "9232",
+            "2792"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "9232",
+            "4145"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "9232",
+            "5110"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "9232",
+            "0299"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "9232",
+            "9006"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "9232",
+            "7016"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "9232",
+            "3477"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "9232",
+            "5721"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "9232",
+            "6687"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "1784",
+            "0646"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "1784",
+            "2792"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "1784",
+            "4145"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "1784",
+            "5110"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "1784",
+            "0299"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "1784",
+            "9006"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "1784",
+            "7016"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "1784",
+            "3477"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "1784",
+            "5721"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "1784",
+            "6687"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "8164",
+            "0646"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "8164",
+            "2792"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "8164",
+            "4145"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "8164",
+            "5110"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "8164",
+            "0299"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "8164",
+            "9006"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "8164",
+            "7016"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "8164",
+            "3477"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "8164",
+            "5721"
+          ]
+        },
+        {
+          "label": "jackpot2",
+          "numbers": [
+            "8164",
+            "6687"
+          ]
+        }
+      ],
+      "partial": true
+    },
+    {
+      "product_id": "sg_toto",
+      "draw_date": "2027-01-01",
+      "draw_no": "4248",
+      "source": "https://www.singaporepools.com.sg/DataFileArchive/Lottery/Output/toto_result_top_draws_en.html",
+      "rows": [
+        {
+          "label": "winning",
+          "numbers": [
+            "01",
+            "09",
+            "23",
+            "39",
+            "41",
+            "44"
+          ],
+          "bonus": [
+            "38"
+          ]
+        },
+        {
+          "label": "total",
+          "amount": "$5,395,188"
+        },
+        {
+          "label": "group1",
+          "amount": "$1,798,396",
+          "shares": "3"
+        },
+        {
+          "label": "group2",
+          "amount": "$113,583",
+          "shares": "10"
+        },
+        {
+          "label": "group3",
+          "amount": "$1,694",
+          "shares": "461"
+        },
+        {
+          "label": "group4",
+          "amount": "$432",
+          "shares": "988"
+        },
+        {
+          "label": "group5",
+          "amount": "$50",
+          "shares": "24,153"
+        },
+        {
+          "label": "group6",
+          "amount": "$25",
+          "shares": "29,961"
+        },
+        {
+          "label": "group7",
+          "amount": "$10",
+          "shares": "436,999"
+        }
+      ],
+      "partial": false
+    },
+    {
+      "product_id": "sg_sweep",
+      "draw_date": "2026-12-02",
+      "draw_no": "1097",
+      "source": "https://www.singaporepools.com.sg/DataFileArchive/Lottery/Output/sweep_result_top_draws_en.html",
+      "rows": [
+        {
+          "label": "first",
+          "numbers": [
+            "3935705"
+          ],
+          "amount": "$2,300,000"
+        },
+        {
+          "label": "second",
+          "numbers": [
+            "2397843"
+          ],
+          "amount": "$500,000"
+        },
+        {
+          "label": "third",
+          "numbers": [
+            "2455492"
+          ],
+          "amount": "$250,000"
+        },
+        {
+          "label": "jackpot",
+          "numbers": [
+            "1167523",
+            "1411827",
+            "1424385",
+            "1688168",
+            "1747054",
+            "2814623",
+            "3290453",
+            "3297475",
+            "3581294",
+            "4474986"
+          ],
+          "amount": "$10,000"
+        },
+        {
+          "label": "lucky",
+          "numbers": [
+            "1132214",
+            "1519778",
+            "2105685",
+            "2192792",
+            "2574850",
+            "2612564",
+            "3099600",
+            "3120817",
+            "3507113",
+            "4211010"
+          ],
+          "amount": "$5,000"
+        },
+        {
+          "label": "gift",
+          "numbers": [
+            "1345401",
+            "1408776",
+            "1470663",
+            "1497933",
+            "1512653",
+            "1730078",
+            "1829007",
+            "1871888",
+            "1907488",
+            "2152311",
+            "2162237",
+            "2199165",
+            "2322987",
+            "2391677",
+            "2674873",
+            "2718024",
+            "3014691",
+            "3374123",
+            "3445562",
+            "3464840",
+            "3540969",
+            "3558005",
+            "3584553",
+            "3886302",
+            "3899363",
+            "3984965",
+            "4042697",
+            "4235046",
+            "4351857",
+            "4378527"
+          ],
+          "amount": "$3,000"
+        },
+        {
+          "label": "consolation",
+          "numbers": [
+            "1460506",
+            "1528560",
+            "1539115",
+            "1671596",
+            "1739959",
+            "1915673",
+            "1967039",
+            "2027235",
+            "2158286",
+            "2173955",
+            "2282421",
+            "2348942",
+            "2369225",
+            "2393333",
+            "2473974",
+            "2566494",
+            "2587460",
+            "2639669",
+            "2920040",
+            "3346002",
+            "3394689",
+            "3427482",
+            "3556241",
+            "3574996",
+            "3621255",
+            "3900558",
+            "4052185",
+            "4164347",
+            "4176471",
+            "4261716"
+          ],
+          "amount": "$2,000"
+        },
+        {
+          "label": "participation",
+          "numbers": [
+            "1132887",
+            "1137994",
+            "1141426",
+            "1153773",
+            "1215235",
+            "1293990",
+            "1407621",
+            "1484074",
+            "1529915",
+            "1707216",
+            "1745667",
+            "1889649",
+            "1927279",
+            "1973599",
+            "1997300",
+            "2387670",
+            "2530049",
+            "2551106",
+            "2604009",
+            "2635192",
+            "2719829",
+            "2764161",
+            "2789105",
+            "2806726",
+            "2846220",
+            "2930130",
+            "2935685",
+            "2986188",
+            "3060088",
+            "3128930",
+            "3256771",
+            "3341167",
+            "3367871",
+            "3570274",
+            "3577940",
+            "3636443",
+            "3676747",
+            "3768028",
+            "3790395",
+            "3871139",
+            "3910469",
+            "4103384",
+            "4153912",
+            "4165939",
+            "4253732",
+            "4269150",
+            "4303442",
+            "4313327",
+            "4343865",
+            "4400738"
+          ],
+          "amount": "$1,000"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "product_id": "sarawak_jackpot",
+      "draw_date": "2027-01-02",
+      "draw_no": "5393",
+      "source": "https://www.cashsweep.com.my/results (same-draw 1+3D pairs; amount unavailable)",
+      "rows": [
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "4111",
+            "3710"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "4111",
+            "5560"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "3710",
+            "4111"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "3710",
+            "5560"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "5560",
+            "4111"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "5560",
+            "3710"
+          ]
+        }
+      ],
+      "partial": true
+    },
+    {
+      "product_id": "sarawak_3d",
+      "draw_date": "2027-01-02",
+      "draw_no": "5393",
+      "source": "https://cashsweep.com.my/our-games/how-to-play-3d",
+      "rows": [
+        {
+          "label": "first",
+          "numbers": [
+            "111"
+          ]
+        },
+        {
+          "label": "second",
+          "numbers": [
+            "710"
+          ]
+        },
+        {
+          "label": "third",
+          "numbers": [
+            "560"
+          ]
+        }
+      ],
+      "partial": false
+    },
+    {
+      "product_id": "sabah_lotto6",
+      "draw_date": "2027-01-02",
+      "draw_no": "4300/27",
+      "source": "https://www.diriwan88.com/cms/",
+      "rows": [
+        {
+          "label": "group1",
+          "numbers": [
+            "24792"
+          ],
+          "bonus": [
+            "12"
+          ],
+          "amount": "RM 178,650.10"
+        },
+        {
+          "label": "group2",
+          "numbers": [
+            "06332"
+          ],
+          "bonus": [
+            "24"
+          ],
+          "amount": "RM 10,761.17"
+        },
+        {
+          "label": "group3",
+          "numbers": [
+            "83363"
+          ],
+          "bonus": [
+            "03"
+          ],
+          "amount": "RM 9,828.94"
+        },
+        {
+          "label": "group4",
+          "numbers": [
+            "17521"
+          ],
+          "bonus": [
+            "23"
+          ],
+          "amount": "RM 13,105.58"
+        },
+        {
+          "label": "group5",
+          "numbers": [
+            "37061"
+          ],
+          "bonus": [
+            "24"
+          ],
+          "amount": "RM 7,895.15"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "product_id": "sabah_lotto5",
+      "draw_date": "2027-01-02",
+      "draw_no": "4300/27",
+      "source": "https://www.diriwan88.com/cms/",
+      "rows": [
+        {
+          "label": "group1",
+          "numbers": [
+            "6313"
+          ],
+          "bonus": [
+            "26"
+          ],
+          "amount": "RM 36,208.37"
+        },
+        {
+          "label": "group2",
+          "numbers": [
+            "5407"
+          ],
+          "bonus": [
+            "23"
+          ],
+          "amount": "RM 5,164.35"
+        },
+        {
+          "label": "group3",
+          "numbers": [
+            "9042"
+          ],
+          "bonus": [
+            "02"
+          ],
+          "amount": "RM 3,434.59"
+        },
+        {
+          "label": "group4",
+          "numbers": [
+            "0192"
+          ],
+          "bonus": [
+            "24"
+          ],
+          "amount": "RM 1,043.28"
+        },
+        {
+          "label": "group5",
+          "numbers": [
+            "6230"
+          ],
+          "bonus": [
+            "14"
+          ],
+          "amount": "RM 539.47"
+        },
+        {
+          "label": "group6",
+          "numbers": [
+            "9029"
+          ],
+          "bonus": [
+            "21"
+          ],
+          "amount": "RM 1,427.71"
+        },
+        {
+          "label": "group7",
+          "numbers": [
+            "5085"
+          ],
+          "bonus": [
+            "09"
+          ],
+          "amount": "RM 1,788.13"
+        },
+        {
+          "label": "group8",
+          "numbers": [
+            "9550"
+          ],
+          "bonus": [
+            "05"
+          ],
+          "amount": "RM 239.47"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "product_id": "sabah_lotto",
+      "draw_date": "2027-01-02",
+      "draw_no": "4300/27",
+      "source": "https://www.diriwan88.com/cms/",
+      "rows": [
+        {
+          "label": "winning",
+          "numbers": [
+            "01",
+            "04",
+            "13",
+            "15",
+            "20",
+            "31"
+          ],
+          "bonus": [
+            "12"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "amount": "RM 504,995.43"
+        },
+        {
+          "label": "jackpot2",
+          "amount": "RM 13,338.97"
+        }
+      ],
+      "partial": false
+    },
+    {
+      "product_id": "sabah_jackpot",
+      "draw_date": "2027-01-02",
+      "draw_no": "4300/27",
+      "source": "https://www.check4d.org/",
+      "rows": [
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "2149",
+            "5676"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "2149",
+            "3195"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "5676",
+            "2149"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "5676",
+            "3195"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "3195",
+            "2149"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "3195",
+            "5676"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "amount": "RM 7,355,665.90"
+        },
+        {
+          "label": "jackpot2",
+          "amount": "RM 53,302.89"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "product_id": "sabah_3d",
+      "draw_date": "2027-01-02",
+      "draw_no": "4300/27",
+      "source": "https://www.diriwan88.com/cms/",
+      "rows": [
+        {
+          "label": "first",
+          "numbers": [
+            "407"
+          ]
+        },
+        {
+          "label": "second",
+          "numbers": [
+            "025"
+          ]
+        },
+        {
+          "label": "third",
+          "numbers": [
+            "243"
+          ]
+        }
+      ],
+      "partial": false
+    },
+    {
+      "product_id": "magnum_mgold",
+      "draw_date": "2027-01-02",
+      "draw_no": "471/27",
+      "source": "https://www.check4d.org/",
+      "rows": [
+        {
+          "label": "first",
+          "numbers": [
+            "643941"
+          ]
+        }
+      ],
+      "partial": true
+    },
+    {
+      "product_id": "magnum_life",
+      "draw_date": "2027-01-02",
+      "draw_no": "471/27",
+      "source": "https://www.check4d.org/",
+      "rows": [
+        {
+          "label": "winning",
+          "numbers": [
+            "01",
+            "03",
+            "06",
+            "08",
+            "10",
+            "16",
+            "22",
+            "24"
+          ],
+          "bonus": [
+            "32",
+            "34"
+          ]
+        },
+        {
+          "label": "grand",
+          "amount": "RM 1,000 everyday for 20 years"
+        },
+        {
+          "label": "second",
+          "amount": "RM 1,000 everyday for 100 days"
+        }
+      ],
+      "partial": false
+    },
+    {
+      "product_id": "magnum_jackpot",
+      "draw_date": "2027-01-02",
+      "draw_no": "471/27",
+      "source": "https://www.check4d.org/",
+      "rows": [
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "7264",
+            "5039"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "7264",
+            "6541"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "5039",
+            "7264"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "5039",
+            "6541"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "6541",
+            "7264"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "6541",
+            "5039"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "amount": "RM 8,119,713.76"
+        },
+        {
+          "label": "jackpot2",
+          "amount": "RM 287,723.01"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "product_id": "magnum_gold",
+      "draw_date": "2027-01-02",
+      "draw_no": "471/27",
+      "source": "https://www.check4d.org/",
+      "rows": [
+        {
+          "label": "winning",
+          "numbers": [
+            "643941"
+          ],
+          "bonus": [
+            "12"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "amount": "RM 15,739,329.15"
+        },
+        {
+          "label": "jackpot2",
+          "amount": "RM 384,789.91"
+        }
+      ],
+      "partial": false
+    },
+    {
+      "product_id": "dmc_3jp",
+      "draw_date": "2027-01-02",
+      "draw_no": "6181/27",
+      "source": "https://www.check4d.org/",
+      "rows": [
+        {
+          "label": "jackpot",
+          "amount": "RM 789,166.60"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "product_id": "dmc_3d",
+      "draw_date": "2027-01-02",
+      "draw_no": "6181/27",
+      "source": "Da Ma Cai 1+3D - derived 3D",
+      "rows": [
+        {
+          "label": "first",
+          "numbers": [
+            "545"
+          ]
+        },
+        {
+          "label": "second",
+          "numbers": [
+            "604"
+          ]
+        },
+        {
+          "label": "third",
+          "numbers": [
+            "410"
+          ]
+        }
+      ],
+      "partial": false
+    },
+    {
+      "product_id": "dmc_33d",
+      "draw_date": "2027-01-02",
+      "draw_no": "6181/27",
+      "source": "https://www.check4d.org/",
+      "rows": [
+        {
+          "label": "first",
+          "numbers": [
+            "551545"
+          ],
+          "bonus": [
+            "Monkey"
+          ],
+          "amount": "RM 1,010,138.80"
+        },
+        {
+          "label": "second",
+          "numbers": [
+            "034604"
+          ],
+          "bonus": [
+            "Goat"
+          ],
+          "amount": "RM 260,000.00"
+        },
+        {
+          "label": "third",
+          "numbers": [
+            "227410"
+          ],
+          "bonus": [
+            "Rooster"
+          ],
+          "amount": "RM 2,213,060.70"
+        },
+        {
+          "label": "starter",
+          "numbers": [
+            "091753",
+            "942446",
+            "227245",
+            "654906",
+            "263315",
+            "279539",
+            "049805",
+            "773658",
+            "269476",
+            "221991"
+          ]
+        },
+        {
+          "label": "consolation",
+          "numbers": [
+            "102982",
+            "713191",
+            "522239",
+            "262369",
+            "827312",
+            "506108",
+            "858159",
+            "229848",
+            "080883",
+            "567905"
+          ]
+        }
+      ],
+      "partial": false
+    },
+    {
+      "product_id": "dmc_13jp",
+      "draw_date": "2027-01-02",
+      "draw_no": "6181/27",
+      "source": "https://www.check4d.org/",
+      "rows": [
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "1545",
+            "4604"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "1545",
+            "7410"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "4604",
+            "1545"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "4604",
+            "7410"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "7410",
+            "1545"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "numbers": [
+            "7410",
+            "4604"
+          ]
+        },
+        {
+          "label": "jackpot1",
+          "amount": "RM 12,480,413.20"
+        },
+        {
+          "label": "jackpot2",
+          "amount": "RM 424,994.90"
+        }
+      ],
+      "partial": true
+    },
+    {
+      "product_id": "big_sweep",
+      "draw_date": "2026-11-29",
+      "draw_no": "06/26",
+      "source": "https://daily4d.com/big-sweep.php",
+      "rows": [
+        {
+          "label": "first",
+          "numbers": [
+            "2221373"
+          ],
+          "amount": "RM 2,000,000"
+        },
+        {
+          "label": "special",
+          "numbers": [
+            "2699210",
+            "3115254",
+            "3496901",
+            "3570300",
+            "6992290"
+          ]
+        },
+        {
+          "label": "lucky",
+          "numbers": [
+            "1727438",
+            "1833401",
+            "1882325",
+            "2379631",
+            "3175103",
+            "3567924",
+            "3888522",
+            "3987037",
+            "4150805",
+            "4265771",
+            "4992140",
+            "5062894",
+            "5217201",
+            "5375794",
+            "5542226",
+            "5925423",
+            "6160284",
+            "6580431",
+            "6766017",
+            "6858165"
+          ]
+        },
+        {
+          "label": "consolation",
+          "numbers": [
+            "1092839",
+            "1260992",
+            "1289436",
+            "1457938",
+            "1567042",
+            "1775479",
+            "1777526",
+            "1873705",
+            "2080352",
+            "2219182",
+            "2364837",
+            "2614988",
+            "2785770",
+            "2841196",
+            "3031793",
+            "3144251",
+            "3182509",
+            "3244734",
+            "3262733",
+            "3317522",
+            "3560213",
+            "3841747",
+            "3860836",
+            "3887407",
+            "3909206",
+            "4141424",
+            "4338599",
+            "4388526",
+            "4408413",
+            "4415069",
+            "4453602",
+            "4522069",
+            "4736551",
+            "4815719",
+            "4874133",
+            "5189477",
+            "5379162",
+            "5417013",
+            "5436077",
+            "5526287",
+            "5561236",
+            "5823463",
+            "5875078",
+            "5967778",
+            "6041694",
+            "6155249",
+            "6163288",
+            "6341368",
+            "6459678",
+            "6838814"
+          ]
+        }
+      ],
+      "partial": true
     }
   ]
 }
