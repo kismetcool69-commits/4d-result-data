@@ -43,18 +43,28 @@ jobs:
       - name: Run 4D updater script
         run: python update_4d.py
 
-      - name: Test additional result adapters
-        run: python -m unittest -v test_update_extra.py
-
-      - name: Verify live additional results without publication
-        run: python update_extra.py --dry-run
-
-      - name: Commit and push updated results.json
+      - name: Publish verified 4D results first
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add results.json
           if ! git diff --staged --quiet; then
             git commit -m "Auto update 4D results"
+            git push
+          fi
+
+      - name: Test additional result adapters
+        run: python -m unittest -v test_update_extra.py
+
+      - name: Update validated additional results
+        run: python update_extra.py
+
+      - name: Publish verified additional results
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add results.json
+          if ! git diff --staged --quiet; then
+            git commit -m "Auto update additional results"
             git push
           fi
