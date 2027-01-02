@@ -14,6 +14,9 @@ from update_4d import MYT, fetch_html, lines_from_html, parse_date, parse_cards
 CHECK = "https://www.check4d.org/"
 SG_TOTO = "https://www.singaporepools.com.sg/DataFileArchive/Lottery/Output/toto_result_top_draws_en.html"
 SG_SWEEP = "https://www.singaporepools.com.sg/en/sweep/Pages/Results.aspx"
+SG_SWEEP_ARCHIVE = "https://www.singaporepools.com.sg/DataFileArchive/Lottery/Output/sweep_result_top_draws_en.html"
+SG_SWEEP_ALT = "https://www.singaporepools.com.sg/en/product/pages/sweep_results.aspx"
+JOM = "https://jomforum.com/4d-result/"
 BIG = "https://daily4d.com/big-sweep.php"
 SABAH = "https://www.diriwan88.com/cms/"
 DMC = "https://cms.damacai.com.my/home"
@@ -101,6 +104,9 @@ def record(pid, meta, rows, source, partial=False):
         return None
     d, draw = meta[:2]
     if not draw or not any_date(d):
+        return None
+    year_suffix = re.fullmatch(r'\d+/([0-9]{2}|[0-9]{4})', draw)
+    if year_suffix and str(any_date(d).year)[-len(year_suffix[1]):] != year_suffix[1]:
         return None
     for r in rows:
         if not any(k in r for k in ('numbers','bonus','amount','count')):
@@ -332,7 +338,7 @@ def big_sweep(raw,today):
             return
 
 
-def official_sg_sweep(raw,today):
+def official_sg_sweep(raw,today,source=SG_SWEEP):
     lines=lines_from_html(raw)
     for i,s in enumerate(lines):
         d=any_date(s)
@@ -355,7 +361,7 @@ def official_sg_sweep(raw,today):
             if len(ns)!=count: continue
             a=money([b[ix]]+sec[:4]); rr.append(row(label,ns,amount=a[0] if a else None))
         if len(rr)>=3 and [r['label'] for r in rr[:3]]==LABELS[:3]:
-            yield record('sg_sweep',(d.isoformat(),m[1]),rr,SG_SWEEP,True)
+            yield record('sg_sweep',(d.isoformat(),m[1]),rr,source,True)
             return
 
 
@@ -400,7 +406,7 @@ def toto_zodiac_past(raw,today):
         return
 
 
-def toto_fireball_official(raw,today):
+def toto_fireball_official(raw,today,base=None):
     lines=lines_from_html(raw);start=heading(lines,r'RECENT RESULTS')
     if start is None:return
     for i in range(start,len(lines)):
@@ -414,7 +420,26 @@ def toto_fireball_official(raw,today):
         if k is None:continue
         ns=numbers(b[k+1:k+3],1)
         if len(ns)==1:
-            yield record('toto_fireball',(d.isoformat(),m[1]),[row('fireball',ns)],SPORTS,True);return
+            r=record('toto_fireball',(d.isoformat(),m[1]),[row('fireball',ns)],SPORTS,True)
+            if r:
+                yield r;return
+
+
+def toto_fireball_jom(raw,today,base):
+    lines=lines_from_html(raw);i=heading(lines,r'Sports Toto Fireball')
+    if i is None or not base:return []
+    hdr=' '.join(lines[i+1:i+4]);d=any_date(hdr);m=re.search(r'#(\d+/\d{2,4})\b',hdr)
+    if not d or d>today or d!=any_date(base['drawDate']) or not m or m[1]!=base['drawNo']:return []
+    end=heading(lines,r'Sports Toto 5D',i+1) or len(lines);b=lines[i:end]
+    j=heading(b,r'Fireball');k=next((k for k,s in enumerate(b) if re.match(r'First Prize',s,re.I)),None)
+    if j is None or k is None:return []
+    digit=numbers(b[j+1:k],1)
+    if len(digit)!=1:return []
+    # Confirm the first number in each prize row matches the independently verified 4D draw.
+    for label,pat in [('first','First Prize'),('second','Second Prize'),('third','Third Prize')]:
+        k=next((k for k,s in enumerate(b) if re.match(pat,s,re.I)),None)
+        if k is None or numbers(b[k+1:k+6],4)[:1]!=[base[label]]:return []
+    return [record('toto_fireball',(d.isoformat(),m[1]),[row('fireball',digit)],JOM,True)]
 
 
 def published_stc_pairs(raw,today,base):
@@ -468,8 +493,10 @@ def main():
     import argparse
     ap=argparse.ArgumentParser();ap.add_argument('--dry-run',action='store_true');args=ap.parse_args()
     path=Path('results.json');current=json.loads(path.read_text(encoding='utf-8'));today=datetime.now(MYT).date()
-    adapters={CHECK:check_cards,SG_TOTO:official_sg_toto,SG_SWEEP:official_sg_sweep,BIG:big_sweep,SABAH:official_sabah,TOTO_PAST:toto_zodiac_past,SPORTS:toto_fireball_official}
+    adapters={CHECK:check_cards,SG_TOTO:official_sg_toto,SG_SWEEP:official_sg_sweep,BIG:big_sweep,SABAH:official_sabah,TOTO_PAST:toto_zodiac_past,SPORTS:toto_fireball_official,
+              SG_SWEEP_ARCHIVE:lambda raw,today:official_sg_sweep(raw,today,SG_SWEEP_ARCHIVE),SG_SWEEP_ALT:lambda raw,today:official_sg_sweep(raw,today,SG_SWEEP_ALT)}
     basecards={x['id']:x for x in current.get('results',[])}
+    adapters[JOM]=lambda raw,today:toto_fireball_jom(raw,today,basecards.get('toto'))
     candidates=derive_3d_and_sarawak(basecards,today); candidates=[r for r in candidates if r]
     adapters[STC]=lambda raw,today:[r for r in [published_stc_pairs(raw,today,basecards.get('stc'))] if r]
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
