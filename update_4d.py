@@ -12,13 +12,13 @@ from urllib.parse import urlparse
 
 MYT = timezone(timedelta(hours=8))
 COMPANIES = [
-    dict(id="magnum", region="??", companyName="Magnum 4D ??", headerColor="#D89B00", title=r"magnum\s+4d(?:\s+classic)?"),
-    dict(id="toto", region="??", companyName="Sports Toto ??", headerColor="#C62828", title=r"sports\s*toto\s+4d"),
-    dict(id="dmc", region="??", companyName="Da Ma Cai ??? 1+3D", headerColor="#1565C0", title=r"da\s*ma\s*cai\s+1\s*\+\s*3d"),
-    dict(id="sabah", region="??", companyName="Sabah 88 ????", headerColor="#AD1457", title=r"sabah\s+88(?:\s+4d)?"),
-    dict(id="stc", region="??", companyName="Sandakan STC ???", headerColor="#2E7D32", title=r"sandakan\s+4d"),
-    dict(id="cashsweep", region="??", companyName="Sarawak CashSweep ?????", headerColor="#00838F", title=r"(?:special|sarawak)\s+cash\s*sweep(?:\s+4d)?"),
-    dict(id="sgpools", region="???", companyName="Singapore Pools ??? 4D", headerColor="#0D47A1", title=r"singapore(?:\s+pools)?\s+4d"),
+    dict(id="magnum", region="西馬", companyName="Magnum 4D 萬能", headerColor="#D89B00", title=r"magnum\s+4d(?:\s+classic)?"),
+    dict(id="toto", region="西馬", companyName="Sports Toto 多多", headerColor="#C62828", title=r"sports\s*toto\s+4d"),
+    dict(id="dmc", region="西馬", companyName="Da Ma Cai 大馬彩 1+3D", headerColor="#1565C0", title=r"da\s*ma\s*cai\s+1\s*\+\s*3d"),
+    dict(id="sabah", region="東馬", companyName="Sabah 88 沙巴萬字", headerColor="#AD1457", title=r"sabah\s+88(?:\s+4d)?"),
+    dict(id="stc", region="東馬", companyName="Sandakan STC 山打根", headerColor="#2E7D32", title=r"sandakan\s+4d"),
+    dict(id="cashsweep", region="東馬", companyName="Sarawak CashSweep 砂拉越大萬", headerColor="#00838F", title=r"(?:special|sarawak)\s+cash\s*sweep(?:\s+4d)?"),
+    dict(id="sgpools", region="新加坡", companyName="Singapore Pools 新加坡 4D", headerColor="#0D47A1", title=r"singapore(?:\s+pools)?\s+4d"),
 ]
 URLS = [
     "https://www.check4d.org/",
@@ -28,9 +28,9 @@ URLS = [
     "https://4d2ulive.com/sabah-sarawak-4d-results/",
 ]
 DATE_RE = re.compile(r"(?<!\d)(?:\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{4})(?!\d)")
-DRAW_RE = re.compile(r"\bdraw\s*(?:no\.?|number)\s*[::]?\s*(\d{1,5}(?:/\d{2,4})?)\b", re.I)
-SPECIAL_RE = re.compile(r"^(?:special|starter|lucky)\s*(?:prizes?)?(?:\s|$|[???])", re.I)
-CONSOLATION_RE = re.compile(r"^consolation\s*(?:prizes?)?(?:\s|$|?)", re.I)
+DRAW_RE = re.compile(r"\bdraw\s*(?:no\.?|number)\s*[:：]?\s*(\d{1,5}(?:/\d{2,4})?)\b", re.I)
+SPECIAL_RE = re.compile(r"^(?:special|starter|lucky)\s*(?:prizes?)?(?:\s|$|[特入幸])", re.I)
+CONSOLATION_RE = re.compile(r"^consolation\s*(?:prizes?)?(?:\s|$|安)", re.I)
 END_RE = re.compile(r"^(?:[\s\d]*[dD]\s+)?(?:jackpot|next draw|estimated|bonus|more |3d\b|5d\b|6d\b|lotto\b|advertisements|date\s*:|draw\s+date)", re.I)
 
 
@@ -85,7 +85,7 @@ def award_numbers(lines):
     vals = []
     for line in lines:
         # Only number cells. Ignore amounts, dates, draw IDs, labels, and placeholders.
-        if re.fullmatch(r"[\d\s*---]+", line):
+        if re.fullmatch(r"[\d\s*–—-]+", line):
             vals.extend(re.findall(r"(?<!\d)\d{4}(?!\d)", line))
     return vals
 
@@ -112,7 +112,7 @@ def extract(lines, start, cfg, today):
     top_lines = body[:first_special]
     positions = []
     for ordinal in ("1st", "2nd", "3rd"):
-        indices = [i for i, line in enumerate(top_lines) if re.match(rf"^{ordinal}(?:\s|$|[???])", line, re.I)]
+        indices = [i for i, line in enumerate(top_lines) if re.match(rf"^{ordinal}(?:\s|$|[首二三])", line, re.I)]
         if len(indices) != 1:
             return None
         positions.append(indices[0])
@@ -253,4 +253,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
