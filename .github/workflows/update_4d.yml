@@ -14,6 +14,8 @@ on:
       - '.github/workflows/update_4d.yml'
       - 'update_4d.py'
       - 'test_update_4d.py'
+      - 'update_extra.py'
+      - 'test_update_extra.py'
 
 permissions:
   contents: write
@@ -40,6 +42,12 @@ jobs:
 
       - name: Run 4D updater script
         run: python update_4d.py
+
+      - name: Test additional result adapters
+        run: python -m unittest -v test_update_extra.py
+
+      - name: Verify live additional results without publication
+        run: python update_extra.py --dry-run
 
       - name: Commit and push updated results.json
         run: |
