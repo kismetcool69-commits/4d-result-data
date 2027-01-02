@@ -2,16 +2,30 @@ name: Auto Update 4D Results
 
 on:
   schedule:
-    # 對應馬來西亞/新加坡時間 (UTC+8) 每週三、六、日 19:00 - 21:45 每 15 分鐘執行一次
-    - cron: '*/15 11-13 * * 3,6,0'
+    # MYT: daily 18:02–22:57 every five minutes, including special draws.
+    # Avoid minute 0, when GitHub reports more queue congestion.
+    - cron: '2-57/5 10-14 * * *'
+    # MYT: 00:17 and 08:17 catch-up checks.
+    - cron: '17 0,16 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update_4d.yml'
+      - 'update_4d.py'
+      - 'test_update_4d.py'
 
 permissions:
   contents: write
 
+concurrency:
+  group: update-4d-results-main
+  cancel-in-progress: false
+
 jobs:
   update-results:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -21,6 +35,9 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Run validation regression tests
+        run: python -m unittest -v test_update_4d.py
+
       - name: Run 4D updater script
         run: python update_4d.py
 
@@ -29,4 +46,7 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add results.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto update 4D results" && git push)
+          if ! git diff --staged --quiet; then
+            git commit -m "Auto update 4D results"
+            git push
+          fi
