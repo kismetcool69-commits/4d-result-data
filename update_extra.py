@@ -13,12 +13,13 @@ from update_4d import MYT, fetch_html, lines_from_html, parse_date, parse_cards
 
 CHECK = "https://www.check4d.org/"
 SG_TOTO = "https://www.singaporepools.com.sg/DataFileArchive/Lottery/Output/toto_result_top_draws_en.html"
-SG_SWEEP = "https://www.singaporepools.com.sg/en/product/Pages/sweep_results.aspx"
+SG_SWEEP = "https://www.singaporepools.com.sg/en/sweep/Pages/Results.aspx"
 BIG = "https://daily4d.com/big-sweep.php"
 SABAH = "https://www.diriwan88.com/cms/"
 DMC = "https://cms.damacai.com.my/home"
 TOTO_PAST = "https://4dtotal.com/results/past"
-URLS = [CHECK, SG_TOTO, SG_SWEEP, BIG, SABAH, DMC, TOTO_PAST]
+STC = "https://stc4d.com/"
+SPORTS = "https://www.sportstoto.com.my/"
 ZODIAC = {a.lower(): a for a in ('Rat','Ox','Tiger','Rabbit','Dragon','Snake','Horse','Goat','Monkey','Rooster','Dog','Boar')}
 ZODIAC['pig'] = 'Boar'
 MONTH_DATE = re.compile(r"\b(\d{1,2})[\s-]+(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)[\s-]+(\d{4})\b", re.I)
@@ -255,8 +256,9 @@ def check_cards(raw, today):
     meta=card(title_of(r'Magnum\s+(?:4D\s+)?Jackpot\s+Gold'))
     if meta:
         b=meta[2]; one=slice_between(b,r'Jackpot\s*1',[r'Jackpot\s*2']); two=slice_between(b,r'Jackpot\s*2',[r'3rd Prize']); vals=numbers(one)
-        if len(vals)==7 and all(len(x)==1 for x in vals[:6]) and 0<=int(vals[-1])<=19:
-            winning=''.join(vals[:6]); rows=[row('winning',[winning],[vals[-1].zfill(2)])]
+        # Some publishers render the two golden digits as separate cells.
+        if len(vals) in (7,8) and all(len(x)==1 for x in vals[:6]) and len(''.join(vals[6:]))<=2 and 0<=int(''.join(vals[6:]))<=19:
+            winning=''.join(vals[:6]); rows=[row('winning',[winning],[''.join(vals[6:]).zfill(2)])]
             for label,sec in [('jackpot1',one),('jackpot2',two)]:
                 if a:=money(sec): rows.append(row(label,amount=a[0]))
             add('magnum_gold',meta,rows,len(rows)!=3)
@@ -338,20 +340,111 @@ def official_sg_sweep(raw,today):
         m=DRAW.search(' '.join(lines[i:i+5]))
         if not m: continue
         stop=next((j for j in range(i+1,len(lines)) if any_date(lines[j]) and DRAW.search(' '.join(lines[j:j+4]))),len(lines)); b=lines[i:stop]
-        heads=[('first',r'1st Prize\s*@.*',1),('second',r'2nd Prize\s*@.*',1),('third',r'3rd Prize\s*@.*',1),('jackpot',r'10 Jackpot Prizes\s*@.*',10),('lucky',r'10 Lucky Prizes\s*@.*',10),('gift',r'30 Gift Prizes\s*@.*',30),('consolation',r'30 Consolation Prizes\s*@.*',30),('participation',r'50 Participation Prizes\s*@.*',50)]
+        heads=[('first',r'1st Prize(?:\s*@.*)?',1),('second',r'2nd Prize(?:\s*@.*)?',1),('third',r'3rd Prize(?:\s*@.*)?',1),('jackpot',r'10 Jackpot Prizes(?:\s*@.*)?',10),('lucky',r'10 Lucky Prizes(?:\s*@.*)?',10),('gift',r'30 Gift Prizes(?:\s*@.*)?',30),('consolation',r'30 Consolation Prizes(?:\s*@.*)?',30),('participation',r'50 Participation Prizes(?:\s*@.*)?',50)]
         rr=[]
         for j,(label,pat,count) in enumerate(heads):
             ix=heading(b,pat)
             if ix is None: continue
             tails=[p for _,p,_ in heads[j+1:]]+[r'.*2D Delight Prizes.*']
-            sec=slice_between(b,pat,tails); ns=[]
+            sec=slice_between(b,pat,tails); ns=[]; pending=None
             for line in sec:
-                if re.fullmatch(r'\d{7}|\d{3}\s+\d{4}',line): ns.append(line.replace(' ',''))
+                if re.fullmatch(r'\d{7}|\d{3}\s+\d{4}',line): ns.append(line.replace(' ',''));pending=None
+                elif re.fullmatch(r'\d{3}',line): pending=line
+                elif pending and re.fullmatch(r'\d{4}',line): ns.append(pending+line);pending=None
+                else: pending=None
             if len(ns)!=count: continue
-            a=money([b[ix]]); rr.append(row(label,ns,amount=a[0] if a else None))
+            a=money([b[ix]]+sec[:4]); rr.append(row(label,ns,amount=a[0] if a else None))
         if len(rr)>=3 and [r['label'] for r in rr[:3]]==LABELS[:3]:
             yield record('sg_sweep',(d.isoformat(),m[1]),rr,SG_SWEEP,True)
             return
+
+
+def official_sabah(raw,today):
+    lines=lines_from_html(raw)
+    for i,s in enumerate(lines):
+        if not re.match(r'^Draw Date',s,re.I):continue
+        hdr=' '.join(lines[i:i+10]);d=any_date(hdr);m=DRAW.search(hdr)
+        if not d or d>today or not m:continue
+        b=lines[i:];meta=(d.isoformat(),m[1]);h=[r'SABAH 3D',r'SABAH LOTTO',r'SABAH LOTTO 6',r'SABAH LOTTO 5',r'For results verification.*']
+        sec=slice_between(b,h[0],h[1:]);ns=numbers(sec,3)
+        if len(ns)==3:yield record('sabah_3d',meta,[row(label,[x]) for label,x in zip(LABELS,ns)],SABAH)
+        rr=lotto_rows(slice_between(b,h[1],h[2:]),45,True,2)
+        if rr:yield record('sabah_lotto',meta,rr,SABAH,len(rr)!=3)
+        for pid,sec,n,w in [('sabah_lotto6',slice_between(b,h[2],h[3:]),5,5),('sabah_lotto5',slice_between(b,h[3],h[4:]),8,4)]:
+            starts=[heading(sec,rf'Group\s*{k}') for k in range(1,n+1)];rr=[]
+            if any(x is None for x in starts) or starts!=sorted(starts):continue
+            for k,(begin,end) in enumerate(zip(starts,starts[1:]+[len(sec)]),1):
+                group=sec[begin+1:end];j=heading(group,rf'Jackpot\s*{k}')
+                if j is None:break
+                ns=numbers(group[:j]);amount=money(group[j:]);
+                if len(ns)!=w+1 or not all(len(x)==1 for x in ns[:w]) or len(amount)!=1 or not 1<=int(ns[-1])<=27:break
+                rr.append(row(f'group{k}',[''.join(ns[:w])],[ns[-1].zfill(2)],amount[0]))
+            if len(rr)==n:yield record(pid,meta,rr,SABAH,True)
+        return
+
+
+def toto_zodiac_past(raw,today):
+    lines=lines_from_html(raw)
+    for i,s in enumerate(lines):
+        if not re.fullmatch(r'Sports Toto',s,re.I):continue
+        near=' '.join(lines[i+1:i+10]);d=any_date(near);m=DRAW.search(near)
+        if not d or d>today or not m:continue
+        end=next((j for j in range(i+1,len(lines)) if re.fullmatch(r'Sports Toto|Magnum 4D|Da Ma Cai|Cash Sweep|Grand Dragon 4D|Sabah 88',lines[j],re.I)),len(lines));b=lines[i:end]
+        z=heading(b,r'Zodiac result')
+        if z is None:continue
+        animal=next((ZODIAC[s.lower()] for s in b[z+1:z+5] if s.lower() in ZODIAC),None)
+        top=ord_segments(b[:next((k for k,s in enumerate(b) if re.fullmatch(r'Special',s,re.I)),z)])
+        ns=[numbers(top.get(k,[]),4) for k in range(1,4)]
+        if not animal or any(len(x)!=1 for x in ns):continue
+        yield record('toto_zodiac',(d.isoformat(),m[1]),[row(label,x) for label,x in zip(LABELS,ns)]+[row('zodiac',[animal])],TOTO_PAST,True)
+        return
+
+
+def toto_fireball_official(raw,today):
+    lines=lines_from_html(raw);start=heading(lines,r'RECENT RESULTS')
+    if start is None:return
+    for i in range(start,len(lines)):
+        if not re.match(r'^Draw Date',lines[i],re.I):continue
+        hdr=' '.join(lines[i:i+8]);d=any_date(hdr);m=DRAW.search(hdr)
+        if not d or d>today or not m:continue
+        end=next((j for j in range(i+1,len(lines)) if re.match(r'^Draw Date',lines[j],re.I)),len(lines));b=lines[i:end]
+        j=heading(b,r'TOTO 4D FIREBALL')
+        if j is None:continue
+        k=heading(b,r'Fireball',j+1)
+        if k is None:continue
+        ns=numbers(b[k+1:k+3],1)
+        if len(ns)==1:
+            yield record('toto_fireball',(d.isoformat(),m[1]),[row('fireball',ns)],SPORTS,True);return
+
+
+def published_stc_pairs(raw,today,base):
+    lines=lines_from_html(raw);i=heading(lines,r'Latest Draw Results')
+    if i is None or not base:return None
+    d=next((any_date(s) for s in lines[i+1:i+6] if any_date(s)),None)
+    if not d or d>today or any_date(base['drawDate'])!=d:return None
+    j=heading(lines,r'4D Jackpot 2\s*[-–]\s*All Winning Pairs',i)
+    if j is None:return None
+    end=next((k for k in range(j+1,len(lines)) if re.match(r'^How To Play',lines[k],re.I)),len(lines))
+    pairs=[]
+    top={base[k] for k in ('first','second','third')};special=set(base['special'])
+    for a,b in re.findall(r'(?<!\d)(\d{4})\s*\+\s*(\d{4})(?!\d)',' '.join(lines[j:end])):
+        if a in top and b in special and [a,b] not in pairs:pairs.append([a,b])
+    if len(pairs)!=30:return None
+    return record('stc_jackpot',(d.isoformat(),base['drawNo']),[row('jackpot2',p) for p in pairs],STC,True)
+
+
+def derive_3d_and_sarawak(basecards,today):
+    result=[]
+    for cid,pid,source in [('dmc','dmc_3d','Da Ma Cai 1+3D - derived 3D'),('cashsweep','sarawak_3d','https://cashsweep.com.my/our-games/how-to-play-3d')]:
+        base=basecards.get(cid)
+        if not base:continue
+        d=any_date(base['drawDate']);nums=[base.get(k,'') for k in ('first','second','third')]
+        if not d or d>today or not all(re.fullmatch(r'\d{4}',n) for n in nums):continue
+        meta=(d.isoformat(),base['drawNo'])
+        result.append(record(pid,meta,[row(label,[n[-3:]]) for label,n in zip(LABELS,nums)],source))
+        if cid=='cashsweep':
+            result.append(record('sarawak_jackpot',meta,[row('jackpot1',list(p)) for p in itertools.permutations(nums,2)],'https://www.cashsweep.com.my/results (same-draw 1+3D pairs; amount unavailable)',True))
+    return result
 
 
 def merge_extra(old,candidates,today):
@@ -375,18 +468,30 @@ def main():
     import argparse
     ap=argparse.ArgumentParser();ap.add_argument('--dry-run',action='store_true');args=ap.parse_args()
     path=Path('results.json');current=json.loads(path.read_text(encoding='utf-8'));today=datetime.now(MYT).date()
-    adapters={CHECK:check_cards,SG_TOTO:official_sg_toto,SG_SWEEP:official_sg_sweep,BIG:big_sweep}
-    candidates=[]
+    adapters={CHECK:check_cards,SG_TOTO:official_sg_toto,SG_SWEEP:official_sg_sweep,BIG:big_sweep,SABAH:official_sabah,TOTO_PAST:toto_zodiac_past,SPORTS:toto_fireball_official}
+    basecards={x['id']:x for x in current.get('results',[])}
+    candidates=derive_3d_and_sarawak(basecards,today); candidates=[r for r in candidates if r]
+    adapters[STC]=lambda raw,today:[r for r in [published_stc_pairs(raw,today,basecards.get('stc'))] if r]
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         futures={pool.submit(fetch_html,u):u for u in adapters}
         for f in concurrent.futures.as_completed(futures):
             u=futures[f]
             try:
-                found=list(adapters[u](f.result(),today));candidates.extend(r for r in found if r)
+                raw=f.result();found=list(adapters[u](raw,today));candidates.extend(r for r in found if r)
                 print(f'Extra source {u}: {len(found)} records')
+                if args.dry_run and u==CHECK and not any(r and r['product_id']=='magnum_gold' for r in found):
+                    card=dated_card(lines_from_html(raw),r'Magnum\s+(?:4D\s+)?Jackpot\s+Gold(?:\s*[\u3400-\u9fff]+)?',today)
+                    print('Gold diagnostic:',repr(card[2][:40] if card else None))
+                if args.dry_run and u==SG_SWEEP and not found:
+                    ls=lines_from_html(raw);ii=next((i for i,s in enumerate(ls) if 'Draw No.' in s and any_date(s)),None)
+                    print('Sweep diagnostic:',repr(ls[ii:ii+40] if ii is not None else ls[:40]))
             except Exception as e: print(f'::warning::Extra source {u}: {e}')
+    # Prefer official sources for same date, then full records; all published data
+    # stays attached to its independently observed date.
+    official_hosts=('singaporepools.com.sg','diriwan88.com','sportstoto.com.my','stc4d.com')
+    candidates.sort(key=lambda r:(r['product_id'],r['draw_date'],any(h in r['source'] for h in official_hosts),not r['partial']),reverse=True)
     for r in candidates:
-        print(f"EXTRA {r['product_id']} {r['draw_date']} {r['draw_no']} rows={len(r['rows'])} partial={r['partial']}")
+        print(f"EXTRA {r['product_id']} {r['draw_date']} {r['draw_no']} rows={len(r['rows'])} partial={r['partial']}; first={r['rows'][0]}")
     merged,changed=merge_extra(current.get('additional_results',[]),candidates,today)
     print(f'Extra coverage {len(merged)}/{len(CATALOG)}; accepted {changed}')
     if not changed or args.dry_run:return
